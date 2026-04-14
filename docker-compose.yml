@@ -1,0 +1,24 @@
+services:
+  backend-service:
+    build: .
+    depends_on:
+      - database-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database-service:5432/final
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: malika
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"
+    ports:
+      - "5555:8082"
+
+
+  database-service:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: malika
+      POSTGRES_DB: final
+    ports:
+      - "2345:5432"
+
